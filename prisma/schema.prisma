@@ -8,16 +8,17 @@ datasource db {
 }
 
 model Report {
-  id          String   @id @default(cuid())
-  accessionId String?
-  patientName String?
-  examType    String?
-  indication  String   // <--- The error says this is missing. Ensure it is here!
-  findings    String
-  impression  String
-  status      String   @default("Draft")
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id                String   @id @default(cuid())
+  accessionId       String?
+  patientName       String?
+  examType          String?
+  indication        String
+  findings          String
+  impression        String
+  patientImpression String?  @default("") // <--- NEW FIELD
+  status            String   @default("Draft")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 }
 
 model Shortcut {       // <--- The error says this is missing. Ensure it is here!
