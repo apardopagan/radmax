@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-});
+import { Providers } from "./providers"; // <--- FIXED: Added the dot (.)
 
 export const metadata: Metadata = {
-  title: "RadMax | Radiology Assistant",
-  description: "AI-Powered Radiology Reporting",
+  title: "RadMax Workstation",
+  description: "AI-Powered Medical Reporting",
 };
 
 export default function RootLayout({
@@ -19,11 +14,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${inter.variable} antialiased min-h-screen flex flex-col`}
-        suppressHydrationWarning={true}
-      >
-        {children}
+      <body className="bg-[#0f1115] text-slate-200 antialiased">
+        <Providers>
+          {children}
+        </Providers>
       </body>
     </html>
   );

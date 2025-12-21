@@ -7,6 +7,32 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// 1. The Tenant (Hospital/Company)
+model Company {
+  id        String   @id @default(cuid())
+  name      String
+  specialty String   @default("Radiology") // <--- Added Specialty Field
+  users     User[]
+  createdAt DateTime @default(now())
+}
+
+model User {
+  id        String     @id @default(cuid())
+  email     String     @unique
+  password  String
+  name      String?
+  // Roles: "SUPER_ADMIN", "ADMIN", "DOCTOR"
+  role      String     @default("DOCTOR")
+  
+  // Link to Company
+  companyId String?
+  company   Company?   @relation(fields: [companyId], references: [id])
+
+  templates Template[]
+  reports   Report[]
+  createdAt DateTime   @default(now())
+}
+
 model Report {
   id                String   @id @default(cuid())
   accessionId       String?
@@ -15,21 +41,30 @@ model Report {
   indication        String
   findings          String
   impression        String
-  patientImpression String?  @default("") // <--- NEW FIELD
+  patientImpression String?  @default("")
   status            String   @default("Draft")
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
+  
+  userId            String
+  user              User     @relation(fields: [userId], references: [id])
 }
 
-model Shortcut {       // <--- The error says this is missing. Ensure it is here!
+model Template {
+  id         Int      @id @default(autoincrement())
+  name       String
+  content    String
+  modality   String   @default("General")
+  isNormal   Boolean  @default(true)
+  isFavorite Boolean  @default(false)
+  
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+}
+
+model Shortcut {
   id        Int      @id @default(autoincrement())
   trigger   String   @unique
   expansion String
   type      String   @default("Personal")
-}
-
-model Template {
-  id      Int    @id @default(autoincrement())
-  name    String
-  content String
 }
